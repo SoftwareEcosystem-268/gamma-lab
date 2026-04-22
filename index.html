@@ -7,18 +7,22 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header>
+  <!-- Skip Link for Keyboard Navigation -->
+  <a href="#home" class="skip-link">ข้ามไปยังเนื้อหาหลัก</a>
+
+  <header role="banner">
     <h1>หัวข้อหลักของหน้า</h1>
-    <nav>
+    <nav role="navigation" aria-label="การนำทางหลัก">
       <ul>
         <li><a href="#home">หน้าหลัก</a></li>
         <li><a href="#about">เกี่ยวกับ</a></li>
         <li><a href="#contact">ติดต่อ</a></li>
+        <li><a href="login.html" aria-current="false">เข้าสู่ระบบ</a></li>
       </ul>
     </nav>
   </header>
 
-  <main>
+  <main id="main-content" role="main">
     <section id="home">
       <h2>ยินดีต้อนรับ</h2>
       <p>นี่คือโครงสร้างพื้นฐานของหน้าเว็บ.</p>
@@ -35,7 +39,7 @@
     </section>
   </main>
 
-  <footer>
+  <footer role="contentinfo">
     <p>ลิขสิทธิ์ &copy; 2026</p>
   </footer>
 
