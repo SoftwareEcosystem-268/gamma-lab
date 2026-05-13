@@ -1,0 +1,245 @@
+/* ═══════════════════════════════════════════════════════════════
+   GHOST WORLD — Search & Filter Styles
+   YouTube-style region tabs, filter panel
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ──────────────────────────────────────────────────────────────── */
+/* REGION TABS (YouTube Browse Style)                              */
+/* ──────────────────────────────────────────────────────────────── */
+
+.region-tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 12px 0;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--border-ui);
+  margin-bottom: 16px;
+}
+
+.region-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.region-tab {
+  font-family: var(--font-header);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border: 2px solid var(--border-ui);
+  background: var(--bg-tag);
+  color: var(--text-muted);
+  white-space: nowrap;
+  cursor: pointer;
+  border-radius: 0;
+  transition: all 0.1s;
+}
+
+.region-tab:hover {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border-color: var(--border-ui);
+}
+
+.region-tab.active {
+  background: var(--accent-green);
+  color: #000;
+  border-color: var(--accent-green);
+  box-shadow: 2px 2px 0 #000;
+}
+
+/* ──────────────────────────────────────────────────────────────── */
+/* COUNTRY FILTER                                                    */
+/* ──────────────────────────────────────────────────────────────── */
+
+.country-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--bg-section);
+  border: 2px solid var(--accent-green);
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 60px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+}
+
+.country-label {
+  font-family: var(--font-header);
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent-green);
+}
+
+.country-select {
+  font-family: var(--font-body);
+  font-size: 12px;
+  padding: 6px 12px;
+  background: var(--bg-input);
+  border: 2px solid var(--border-ui);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color 0.1s;
+  border-radius: 0;
+  min-width: 200px;
+}
+
+.country-select:focus {
+  outline: none;
+  border-color: var(--accent-green);
+}
+
+.country-loading {
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: var(--accent-green);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.country-loading i {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ──────────────────────────────────────────────────────────────── */
+/* FILTER PANEL                                                     */
+/* ──────────────────────────────────────────────────────────────── */
+
+.filter-panel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--bg-section);
+  border: 1px solid var(--border-ui);
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.filter-label {
+  font-family: var(--font-header);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.filter-select {
+  font-family: var(--font-body);
+  font-size: 11px;
+  padding: 6px 10px;
+  background: var(--bg-input);
+  border: 2px solid var(--border-ui);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color 0.1s;
+  border-radius: 0;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: var(--accent-green);
+}
+
+.filter-select:hover {
+  border-color: #333;
+}
+
+/* ──────────────────────────────────────────────────────────────── */
+/* SEARCH RESULTS INFO                                              */
+/* ──────────────────────────────────────────────────────────────── */
+
+.search-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: var(--bg-section);
+  border: 1px solid var(--border-ui);
+  margin-bottom: 16px;
+  font-family: var(--font-body);
+  font-size: 11px;
+}
+
+.search-query {
+  color: var(--accent-green);
+  letter-spacing: 1px;
+}
+
+.search-count {
+  color: var(--text-muted);
+}
+
+/* ──────────────────────────────────────────────────────────────── */
+/* NO RESULTS STATE                                                 */
+/* ──────────────────────────────────────────────────────────────── */
+
+.no-results {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+
+.no-results-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  color: var(--accent-green);
+}
+
+.no-results-title {
+  font-family: var(--font-title);
+  font-size: 24px;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.no-results-text {
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* ──────────────────────────────────────────────────────────────── */
+/* RESPONSIVE                                                       */
+/* ──────────────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .filter-panel {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-select {
+    width: 100%;
+  }
+
+  .search-info {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+}

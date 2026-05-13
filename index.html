@@ -1,49 +1,268 @@
-﻿<!DOCTYPE html>
-<html lang="th">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>หน้าแรก</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>👻 Ghost World — The Paranormal Archive</title>
+  <meta name="description" content="A searchable database of ghosts, spirits, and creepy legends from around the world.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Share+Tech+Mono&family=Oswald:wght@700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 4.7 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/search.css">
+  <link rel="stylesheet" href="css/modal.css">
 </head>
 <body>
-  <!-- Skip Link for Keyboard Navigation -->
-  <a href="#home" class="skip-link">ข้ามไปยังเนื้อหาหลัก</a>
-
-  <header role="banner">
-    <h1>หัวข้อหลักของหน้า</h1>
-    <nav role="navigation" aria-label="การนำทางหลัก">
-      <ul>
-        <li><a href="#home">หน้าหลัก</a></li>
-        <li><a href="#about">เกี่ยวกับ</a></li>
-        <li><a href="#contact">ติดต่อ</a></li>
-        <li><a href="solar.html" aria-label="ดัชนีรังสียูวี">ดัชนี UV</a></li>
-        <li><a href="login.html" aria-current="false">เข้าสู่ระบบ</a></li>
-      </ul>
-    </nav>
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <h1 class="site-logo">👻 GHOST<span class="logo-accent">WORLD</span></h1>
+        <nav class="nav-tabs">
+          <a href="#" class="nav-tab active">Home</a>
+          <a href="#" class="nav-tab">Browse</a>
+          <a href="#" class="nav-tab">Submit</a>
+          <a href="#" class="nav-tab">About</a>
+        </nav>
+      </div>
+      <div class="header-right">
+        <div class="search-container">
+          <input type="text" id="search-input" class="search-input" placeholder="Search spirits...">
+          <button class="search-btn"><i class="fa fa-search"></i></button>
+        </div>
+      </div>
+    </div>
   </header>
 
-  <main id="main-content" role="main">
-    <section id="home">
-      <h2>ยินดีต้อนรับ</h2>
-      <p>นี่คือโครงสร้างพื้นฐานของหน้าเว็บ.</p>
-    </section>
+  <!-- Live Status Bar -->
+  <div class="status-bar">
+    <span class="status-dot live"></span>
+    <span class="status-text">LIVE</span>
+    <span class="status-divider">•</span>
+    <span class="status-text">⚡ <span id="online-count">847</span> online now</span>
+    <span class="status-divider">•</span>
+    <span class="ticker" id="ticker"></span>
+  </div>
 
-    <section id="about">
-      <h2>เกี่ยวกับ</h2>
-      <p>ส่วนนี้ใช้สำหรับอธิบายรายละเอียดเพิ่มเติมเกี่ยวกับเนื้อหา.</p>
-    </section>
+  <!-- Hero Section -->
+  <section class="hero cn-checker">
+    <div class="hero-inner">
+      <div class="hero-ascii">
+        <pre class="ghost-ascii">
+     .-.
+    (o o)
+    | O |
+     `-'
+        </pre>
+      </div>
+      <h1 class="hero-title">THE WORLD'S<br><span class="hero-subtitle">GHOST ARCHIVE</span></h1>
+      <p class="hero-desc">Explore 500+ spirits from every corner of the earth<span class="cursor">_</span></p>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <span class="stat-label">👁 VISITORS</span>
+          <span class="stat-value" id="visitor-count">000,847,293</span>
+        </div>
+        <a href="#grid" class="btn btn-primary btn-large">BROWSE NOW →</a>
+      </div>
+    </div>
+  </section>
 
-    <section id="contact">
-      <h2>ติดต่อ</h2>
-      <p>วางข้อมูลการติดต่อหรือแบบฟอร์มที่นี่.</p>
-    </section>
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- API Status Bar -->
+    <div id="api-status" class="api-status">
+      <span class="status-ok">✓ Wikipedia</span>
+      <span class="status-ok">✓ Reddit</span>
+      <span class="status-ok">✓ Local Archive</span>
+      <span class="status-count" id="total-count">Loading...</span>
+    </div>
+
+    <!-- Region Tabs -->
+    <div class="region-tabs" id="region-tabs">
+      <button class="region-tab active" data-region="all">ALL</button>
+      <button class="region-tab" data-region="east-asia">🌏 EAST ASIA</button>
+      <button class="region-tab" data-region="southeast-asia">🌏 SE ASIA</button>
+      <button class="region-tab" data-region="south-asia">🌏 SOUTH ASIA</button>
+      <button class="region-tab" data-region="europe-west">🌍 WESTERN EUROPE</button>
+      <button class="region-tab" data-region="europe-east">🌍 EASTERN EUROPE</button>
+      <button class="region-tab" data-region="north-america">🌎 NORTH AMERICA</button>
+      <button class="region-tab" data-region="latin-america">🌎 LATIN AMERICA</button>
+      <button class="region-tab" data-region="africa">🌍 AFRICA</button>
+      <button class="region-tab" data-region="middle-east">🌍 MIDDLE EAST</button>
+      <button class="region-tab" data-region="oceania">🌏 OCEANIA</button>
+    </div>
+
+    <!-- Country Filter (hidden by default) -->
+    <div class="country-filter" id="country-filter" style="display: none;">
+      <span class="country-label">🌍 COUNTRY:</span>
+      <select id="country-select" class="country-select">
+        <option value="">All Countries</option>
+      </select>
+      <span class="country-loading" id="country-loading" style="display: none;">
+        <i class="fa fa-spinner fa-spin"></i> Searching Wikipedia...
+      </span>
+    </div>
+
+    <!-- Filter Panel -->
+    <div class="filter-panel">
+      <span class="filter-label">FILTER BY:</span>
+      <select id="danger-filter" class="filter-select">
+        <option value="all">All Danger Levels</option>
+        <option value="1">🟢 Harmless</option>
+        <option value="2">🟡 Eerie</option>
+        <option value="3">🟠 Dangerous</option>
+        <option value="4">🔴 Deadly</option>
+      </select>
+      <select id="type-filter" class="filter-select">
+        <option value="all">All Types</option>
+        <option value="Ghost">Ghost</option>
+        <option value="Spirit">Spirit</option>
+        <option value="Demon">Demon</option>
+        <option value="Cryptid">Cryptid</option>
+        <option value="Undead">Undead</option>
+        <option value="Urban Legend">Urban Legend</option>
+        <option value="True Horror">True Horror</option>
+        <option value="Ghost Story">Ghost Story</option>
+        <option value="Folklore Entity">Folklore Entity</option>
+        <option value="Poltergeist">Poltergeist</option>
+      </select>
+      <select id="source-filter" class="filter-select">
+        <option value="all">All Sources</option>
+        <option value="wikipedia">📖 Wikipedia</option>
+        <option value="reddit">😱 Reddit Horror Stories</option>
+        <option value="local">📁 Archive</option>
+      </select>
+    </div>
+
+    <!-- Section Header -->
+    <div class="section-header">
+      <span><span class="section-icon">★</span> MOST VIEWED THIS WEEK</span>
+      <span class="section-more">VIEW ALL →</span>
+    </div>
+
+    <!-- Ghost Grid -->
+    <div class="ghost-grid" id="ghost-grid">
+      <!-- Skeleton Cards (shown while loading) -->
+      <div class="ghost-card skeleton">
+        <div class="skeleton-img"></div>
+        <div class="skeleton-line wide"></div>
+        <div class="skeleton-line medium"></div>
+        <div class="skeleton-line short"></div>
+      </div>
+      <div class="ghost-card skeleton">
+        <div class="skeleton-img"></div>
+        <div class="skeleton-line wide"></div>
+        <div class="skeleton-line medium"></div>
+        <div class="skeleton-line short"></div>
+      </div>
+      <div class="ghost-card skeleton">
+        <div class="skeleton-img"></div>
+        <div class="skeleton-line wide"></div>
+        <div class="skeleton-line medium"></div>
+        <div class="skeleton-line short"></div>
+      </div>
+      <div class="ghost-card skeleton">
+        <div class="skeleton-img"></div>
+        <div class="skeleton-line wide"></div>
+        <div class="skeleton-line medium"></div>
+        <div class="skeleton-line short"></div>
+      </div>
+      <div class="ghost-card skeleton">
+        <div class="skeleton-img"></div>
+        <div class="skeleton-line wide"></div>
+        <div class="skeleton-line medium"></div>
+        <div class="skeleton-line short"></div>
+      </div>
+      <div class="ghost-card skeleton">
+        <div class="skeleton-img"></div>
+        <div class="skeleton-line wide"></div>
+        <div class="skeleton-line medium"></div>
+        <div class="skeleton-line short"></div>
+      </div>
+    </div>
   </main>
 
-  <footer role="contentinfo">
-    <p>ลิขสิทธิ์ &copy; 2026</p>
+  <!-- Story Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-window">
+      <div class="modal-titlebar">
+        <span>👻 Ghost World — <span id="modal-title-name">Ghost Name</span></span>
+        <div class="modal-window-btns">
+          <span class="modal-window-btn minimize">─</span>
+          <span class="modal-window-btn maximize">□</span>
+          <span class="modal-window-btn close" id="modal-close">✕</span>
+        </div>
+      </div>
+      <div class="modal-content">
+        <div class="modal-image-wrapper" id="modal-image-wrapper">
+          <img src="" alt="" class="modal-image" id="modal-image">
+          <div class="modal-placeholder" id="modal-placeholder">
+            <pre class="modal-ascii">
+    ╔═════════════════╗
+    ║  NO IMAGE      ║
+    ║  AVAILABLE      ║
+    ╚═════════════════╝
+            </pre>
+          </div>
+        </div>
+        <div class="modal-info">
+          <h2 class="modal-name" id="modal-name">GHOST NAME</h2>
+          <div class="modal-badges">
+            <span class="badge badge-type" id="modal-type">GHOST</span>
+            <span class="badge badge-region" id="modal-region">Japan</span>
+            <span class="badge badge-danger" id="modal-danger">⚠⚠⚠</span>
+          </div>
+          <div class="modal-meta">
+            <p><strong>Also known as:</strong> <span id="modal-alias">Unknown</span></p>
+            <p><strong>Origin:</strong> <span id="modal-origin">Unknown</span></p>
+            <p><strong>First recorded:</strong> <span id="modal-first-seen">Unknown</span></p>
+            <p><strong>Source:</strong> <span id="modal-source" class="source-link">📖 Wikipedia</span></p>
+          </div>
+          <hr class="modal-divider">
+          <div class="modal-story" id="modal-story">
+            Full story text goes here...
+          </div>
+          <div class="modal-related" id="modal-related">
+            <span class="related-label">RELATED:</span>
+            <span id="modal-related-list"></span>
+          </div>
+          <button class="btn btn-danger btn-full" id="modal-close-btn">✕ CLOSE WINDOW</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-title"></p>GHOST WORLD — THE PARANORMAL ARCHIVE</p>
+      <p>Est. 2005 | Powered by HTML + CSS + JS</p>
+      <p>Working Email b33lz3bubz@gmail.com</p>
+      <p class="footer-copyright">©2005 GhostWorld. All supernatural rights reserved.</p>
+    </div>
   </footer>
 
-  <script src="script.js"></script>
+  <!-- Fuse.js for fuzzy search -->
+  <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2"></script>
+
+  <!-- Data -->
+  <script src="data/ghosts.js"></script>
+
+  <!-- Scripts -->
+  <script src="js/api/wikipedia.js"></script>
+  <script src="js/countries.js"></script>
+  <script src="js/api/reddit.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

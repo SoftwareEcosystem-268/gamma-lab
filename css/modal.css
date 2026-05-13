@@ -1,0 +1,297 @@
+/* ═══════════════════════════════════════════════════════════════
+   GHOST WORLD — Story Modal Styles
+   Old Windows popup + CN panel style
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ──────────────────────────────────────────────────────────────── */
+/* MODAL OVERLAY                                                    */
+/* ──────────────────────────────────────────────────────────────── */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(2px);
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-overlay.cn-checker {
+  background-color: rgba(0, 0, 0, 0.9);
+}
+
+/* ──────────────────────────────────────────────────────────────── */
+/* MODAL WINDOW                                                     */
+/* ──────────────────────────────────────────────────────────────── */
+
+.modal-window {
+  background: var(--bg-card);
+  border: 3px solid var(--border-hard);
+  box-shadow: 8px 8px 0 #000;
+  max-width: 800px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: modalSlideIn 0.2s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────── */
+/* MODAL TITLEBAR (Windows Style)                                  */
+/* ──────────────────────────────────────────────────────────────── */
+
+.modal-titlebar {
+  background: #111;
+  border-bottom: 2px solid #000;
+  padding: 6px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  user-select: none;
+}
+
+.modal-title-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal-window-btns {
+  display: flex;
+  gap: 4px;
+}
+
+.modal-window-btn {
+  width: 14px;
+  height: 14px;
+  border: 1px solid #000;
+  font-size: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: #333;
+  color: #ccc;
+  transition: background 0.1s;
+}
+
+.modal-window-btn:hover {
+  background: #555;
+}
+
+.modal-window-btn.close {
+  background: var(--accent-red);
+  color: #fff;
+}
+
+.modal-window-btn.close:hover {
+  background: #ff3333;
+}
+
+/* ──────────────────────────────────────────────────────────────── */
+/* MODAL CONTENT                                                    */
+/* ──────────────────────────────────────────────────────────────── */
+
+.modal-content {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.modal-image-wrapper {
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  background: #1a1a1a;
+  position: relative;
+  overflow: hidden;
+}
+
+.modal-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.modal-placeholder {
+  width: 100%;
+  height: 100%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-image[style*="display: none"] + .modal-placeholder {
+  display: flex;
+}
+
+.modal-ascii {
+  font-size: 10px;
+  line-height: 1.2;
+  color: var(--accent-green);
+  margin: 0;
+}
+
+/* ──────────────────────────────────────────────────────────────── */
+/* MODAL INFO SECTION                                               */
+/* ──────────────────────────────────────────────────────────────── */
+
+.modal-info {
+  padding: 20px;
+}
+
+.modal-name {
+  font-family: var(--font-title);
+  font-size: 32px;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  letter-spacing: -1px;
+}
+
+.modal-badges {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.modal-badges .badge {
+  font-size: 11px;
+  padding: 4px 8px;
+}
+
+/* ──────────────────────────────────────────────────────────────── */
+/* MODAL META                                                       */
+/* ──────────────────────────────────────────────────────────────── */
+
+.modal-meta {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.modal-meta p {
+  margin-bottom: 6px;
+}
+
+.modal-meta strong {
+  color: var(--text-primary);
+}
+
+.source-link {
+  color: var(--text-link);
+}
+
+.source-link:hover {
+  color: var(--accent-green);
+  text-decoration: underline;
+}
+
+/* ──────────────────────────────────────────────────────────────── */
+/* MODAL DIVIDER                                                    */
+/* ──────────────────────────────────────────────────────────────── */
+
+.modal-divider {
+  border: none;
+  border-top: 2px solid var(--border-ui);
+  margin: 16px 0;
+}
+
+/* ──────────────────────────────────────────────────────────────── */
+/* MODAL STORY TEXT                                                 */
+/* ──────────────────────────────────────────────────────────────── */
+
+.modal-story {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  white-space: pre-line;
+}
+
+/* ──────────────────────────────────────────────────────────────── */
+/* MODAL RELATED                                                    */
+/* ──────────────────────────────────────────────────────────────── */
+
+.modal-related {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.related-label {
+  font-family: var(--font-header);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+#modal-related-list {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.related-link {
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: var(--accent-green);
+  border: 1px solid var(--accent-green);
+  padding: 4px 8px;
+  transition: all 0.1s;
+}
+
+.related-link:hover {
+  background: var(--accent-green);
+  color: #000;
+  text-decoration: none;
+}
+
+/* ──────────────────────────────────────────────────────────────── */
+/* RESPONSIVE                                                       */
+/* ──────────────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .modal-window {
+    max-height: 95vh;
+  }
+
+  .modal-image-wrapper {
+    aspect-ratio: 16 / 9;
+  }
+
+  .modal-name {
+    font-size: 24px;
+  }
+
+  .modal-info {
+    padding: 16px;
+  }
+}
